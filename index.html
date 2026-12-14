@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Frontline Zero</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#15140f;color:#e6e0c8;font:600 17px Rajdhani,'Arial Narrow',sans-serif}
+canvas{display:block}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle,#2e2c1fdd,#0a0a07f5);z-index:5}
+h1{font:56px 'Black Ops One',Impact,sans-serif;letter-spacing:6px;margin:0;color:#cdb75a;text-shadow:0 3px 0 #000}
+h1 b{color:#d4532b}
+.sub{color:#9a9677;letter-spacing:3px}
+#lvl{font-size:26px;color:#d4532b;letter-spacing:2px}
+button{font:inherit;font-size:20px;padding:12px 30px;width:320px;background:#38421f;color:#eee;border:2px solid #7d8a4a;cursor:pointer;letter-spacing:2px}
+button:hover:not(:disabled){background:#d4532b;border-color:#ffb08a}
+button:disabled{opacity:.4;cursor:not-allowed}
+input[type=text]{font:inherit;font-size:20px;padding:8px;width:320px;text-align:center;background:#0d0d09;color:#eee;border:2px solid #555}
+label{display:flex;gap:8px;align-items:center;cursor:pointer}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:2;display:none;text-shadow:0 2px 3px #000}
+#hp{position:absolute;left:24px;bottom:24px;font:44px 'Black Ops One'}
+#hpb{height:8px;background:#6f8a3a;width:100%;margin-top:4px}
+#ammo{position:absolute;right:24px;bottom:24px;font:36px 'Black Ops One'}
+#sb{position:absolute;right:20px;top:16px;text-align:right;min-width:160px}
+#sb i{font-style:normal;color:#cdb75a;margin-left:10px}#sb .me{color:#ff9a6b}
+#feed{position:absolute;left:20px;top:16px}
+#msg{position:absolute;top:22%;width:100%;text-align:center;font:44px 'Black Ops One';color:#cdb75a}
+#dead{display:none;position:absolute;top:45%;width:100%;text-align:center;font:34px 'Black Ops One';color:#d4532b}
+#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:28px;color:#fff;opacity:.85}
+#cross.hit{color:#ff3b3b;font-size:38px}
+#dmg{position:absolute;inset:0;opacity:0;transition:opacity .25s}
+#dmg.b{box-shadow:inset 0 0 160px 40px #a00000}
+#dmg.w{box-shadow:inset 0 0 160px 40px #ddd}
+</style></head><body>
+<div id="menu" class="ov">
+  <h1>FRONTLINE <b>ZERO</b></h1>
+  <div class="sub">NO RETREAT. NO SECOND LINE.</div>
+  <div id="lvl"></div>
+  <input id="name" type="text" maxlength="14" placeholder="Callsign">
+  <button id="solo">Play vs bots</button>
+  <button id="online">Play online</button>
+  <label><input type="checkbox" id="bots" checked> Add bots to online match</label>
+  <label><input type="checkbox" id="ranked"> <span id="rlabel"></span></label>
+  <label><input type="checkbox" id="blood" checked> Blood and gore</label>
+  <div class="sub">WASD move · Shift sprint · Space jump · Click fire · R reload</div>
+</div>
+<div id="pause" class="ov" style="display:none"><h1 id="ptitle">PAUSED</h1><button id="resume">Deploy</button><button id="quit">Quit to menu</button></div>
+<div id="hud">
+  <div id="feed"></div><div id="sb"></div><div id="msg"></div><div id="dead">ELIMINATED - REDEPLOYING</div>
+  <div id="cross">+</div><div id="dmg"></div>
+  <div id="hp"><span id="hpv">100</span><div id="hpb"></div></div><div id="ammo">30 / 30</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="sim.js"></script>
+<script src="game.js"></script>
+</body></html>
